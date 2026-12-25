@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>测测你的打工人人格类型</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#1a1a2e,#16213e 55%,#0f3460);min-height:100vh;color:#fff}
+.wrap{max-width:480px;margin:0 auto;padding:28px 20px 40px}
+.badge{display:inline-block;background:#e94560;color:#fff;font-size:12px;padding:4px 12px;border-radius:20px;letter-spacing:2px}
+h1{font-size:32px;line-height:1.3;margin:16px 0 10px}
+h1 em{color:#f5c518;font-style:normal}
+.sub{color:#b8c4dc;font-size:15px;line-height:1.7}
+.start{margin-top:30px;width:100%;padding:17px;border:0;border-radius:16px;background:linear-gradient(90deg,#e94560,#f5c518);color:#1a1a2e;font-size:18px;font-weight:700;cursor:pointer}
+.meta{display:flex;gap:10px;margin-top:18px}
+.meta div{flex:1;background:rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:#b8c4dc}
+.meta b{display:block;color:#fff;font-size:17px;margin-bottom:2px}
+.progress{height:8px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e94560,#f5c518);transition:width .3s}
+.qnum{font-size:13px;color:#8fa3c7;margin-bottom:14px}
+.qtext{font-size:21px;font-weight:700;line-height:1.5;margin-bottom:22px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:12px;border:1.5px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-size:16px;line-height:1.5;cursor:pointer}
+.opt:active{background:rgba(245,197,24,.25);border-color:#f5c518}
+.card{background:linear-gradient(165deg,#fff8e7,#ffe9ec);color:#222;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.card .tag{font-size:12px;letter-spacing:3px;color:#e94560;font-weight:700}
+.card .emoji{font-size:64px;margin:14px 0 4px}
+.card h2{font-size:30px;margin-bottom:6px}
+.card .slogan{font-size:16px;color:#b8860b;font-weight:700;margin-bottom:16px}
+.bars{text-align:left;margin:18px 0}
+.bar{margin-bottom:10px;font-size:13px;color:#555}
+.bar .track{height:9px;background:#eee;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#e94560,#f5c518);border-radius:6px}
+.desc{text-align:left;font-size:15px;line-height:1.85;color:#333}
+.golden{margin-top:18px;padding:14px;background:#1a1a2e;color:#f5c518;border-radius:14px;font-size:16px;font-weight:700;line-height:1.6}
+.share-tip{margin-top:16px;font-size:13px;color:#8fa3c7;text-align:center;line-height:1.7}
+.again{margin-top:14px;width:100%;padding:15px;border:1.5px solid rgba(255,255,255,.3);border-radius:14px;background:transparent;color:#fff;font-size:16px;cursor:pointer}
+.foot{margin-top:26px;font-size:11px;color:#5f7195;text-align:center;line-height:1.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 开始页 -->
+  <section id="home">
+    <span class="badge">打工人人格图鉴</span>
+    <h1>测测你的<br><em>打工人人格类型</em></h1>
+    <p class="sub">熬夜改方案、被甩锅、想辞职又不敢……12 道题测出你在职场里的真实人格，看看你是逆袭型、躺平型，还是隐藏的扫地僧。</p>
+    <button class="start" onclick="startTest()">开始测试 →</button>
+    <div class="meta">
+      <div><b>12 题</b>约 1 分钟</div>
+      <div><b>6 种</b>人格类型</div>
+      <div><b>专属卡</b>截图分享</div>
+    </div>
+    <p class="foot">纯属趣味娱乐，结果仅供一笑，不构成任何职业建议</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" class="hidden">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" class="hidden">
+    <div class="card" id="card"></div>
+    <p class="share-tip">📸 长按截图保存你的专属人格卡<br>发给同事测测，看看谁才是隐藏大佬</p>
+    <button class="again" onclick="location.reload()">再测一次</button>
+    <p class="foot">纯属趣味娱乐 · 打工人人格图鉴</p>
+  </section>
+</div>
+
+<script>
+// 类型: A逆袭黑马 B躺平哲学家 C卷王本王 D职场扫地僧 E摸鱼艺术家 F甩锅绝缘体
+const QUESTIONS=[
+ {q:"凌晨1点，老板在群里@你改方案，你的第一反应是？",o:[["改！改完这版就是我翻身的机会","A"],["收到，明天一早给您（然后静音睡觉）","B"],["已经在改了，顺便优化了另外三版","C"],["先看清需求，明天用10分钟搞定","D"],["表面秒回收到，实际先刷10分钟视频","E"],["先截图留证，免得明天说我没响应","F"]]},
+ {q:"同事把锅甩到你头上，会议上当众点你名，你会？",o:[["当场拿出证据链，礼貌但坚定地还回去","F"],["心里记下这笔账，找机会用业绩说话","A"],["无所谓，锅背多了也就习惯了","B"],["直接把项目全貌讲一遍，顺便展示我的工作量","C"],["微微一笑：我们对一下时间线吧","D"],["装作网络卡顿，逃过这一劫","E"]]},
+ {q:"你工位抽屉里最不能少的是？",o:[["充电器和咖啡，续命两件套","C"],["零食大礼包，摸鱼的快乐源泉","E"],["眼罩和耳塞，午休神器","B"],["一本笔记本，记满了关键信息","D"],["工牌和门禁卡，随时准备跑路面试","A"],["备用方案U盘，凡事留一手","F"]]},
+ {q:"发工资那天，你的钱主要花在哪？",o:[["存起来，这是我辞职的底气","A"],["吃顿好的犒劳自己，活着最重要","B"],["报课学习，投资自己永不亏","C"],["没什么大开销，钱自己就攒下了","D"],["奶茶外卖游戏，快乐不能等","E"],["先还信用卡，上个月的锅这个月背","F"]]},
+ {q:"开会时老板画了个大饼，你内心的OS是？",o:[["饼不饼的不重要，我要的是实打实的机会","A"],["画吧画吧，我听听就好","B"],["记下来，拆解成KPI立刻执行","C"],["听出弦外之音：下季度要变天了","D"],["这饼我吃过，去年同款","E"],["先录音，免得以后不认账","F"]]},
+ {q:"你理想中的下班状态是？",o:[["带着今天的战绩走，路上还在想明天怎么赢","A"],["准点消失，工作微信免打扰","B"],["复盘完今天、列好明天清单再走","C"],["事情做完就走，不早不晚刚刚好","D"],["下班前半小时就开始收拾包了","E"],["确认没有遗留问题，留好交接记录再走","F"]]},
+ {q:"新来的实习生问你问题，你通常？",o:[["倾囊相授，顺便看看是不是可塑之才","A"],["能答就答，别耽误我下班就行","B"],["直接甩一份我整理的SOP文档","C"],["点到为止，让他自己悟，悟性最重要","D"],["拉他一起摸鱼，传授生存技巧","E"],["先问清背景，免得答错了背锅","F"]]},
+ {q:"如果明天突然被裁员，你的第一反应？",o:[["正好！我早就想自己干了","A"],["先躺一周再说，社保别断就行","B"],["立刻更新简历，今晚就开始投","C"],["不慌，存款和人脉都够用","D"],["有点慌，但先把年假休完","E"],["先看赔偿谈判条款，该拿的一分不少","F"]]},
+ {q:"你的微信工作群置顶情况是？",o:[["老板和核心项目群，消息秒回","A"],["全部免打扰，眼不见心不烦","B"],["按项目分了类，标签管理得明明白白","C"],["只置顶一个，其他随缘","D"],["置顶的是摸鱼小分队群","E"],["重要对话都收藏了，随时调取证据","F"]]},
+ {q:"团建活动你最怕什么？",o:[["怕没机会在领导面前露脸","A"],["怕占用周末，团建不如放假","B"],["怕游戏输了，我胜负欲很强","C"],["怕人多吵闹，找个角落待着","D"],["怕要表演节目，社恐当场去世","E"],["怕酒后失言，全程保持清醒","F"]]},
+ {q:"你觉得自己在公司最大的价值是？",o:[["能打硬仗，关键时刻顶得上","A"],["情绪稳定，从不给团队添乱","B"],["效率机器，一个人干三个人的活","C"],["定海神针，大家都来问我意见","D"],["气氛组组长，有我在不冷场","E"],["滴水不漏，经我手的从不出错","F"]]},
+ {q:"十年后你希望自己是？",o:[["自己当老板，让别人给我打工","A"],["有一份不累的工作，准点下班陪家人","B"],["行业专家，走到哪都有人抢","C"],["财务自由，想干什么干什么","D"],["快乐就好，钱够花就行","E"],["稳稳当当，旱涝保收","F"]]}
+];
+const TYPES={
+ A:{name:"逆袭黑马型",emoji:"🐎",slogan:"被开除那天，我成了老板的老板",
+    dims:[["逆袭潜力",95],["抗压能力",88],["野心指数",92],["摸鱼水平",30]],
+    desc:"你就是那种被低估了还要熬夜改方案的人。表面上默默无闻，心里早就盘算好了翻身路线。别人觉得你好欺负，只有你知道：你不是没脾气，你是在等一个一击必中的机会。你的高光时刻往往来得突然——比如甲方大老板亲自下楼找你。",
+    golden:"「他们笑我太普通，我笑他们看不穿。」"},
+ B:{name:"躺平哲学家型",emoji:"🛋️",slogan:"工资到位，准点下班，多一分都是工伤",
+    dims:[["躺平境界",96],["情绪稳定",93],["内耗指数",12],["加班意愿",8]],
+    desc:"你早就看透了职场的本质：工作是老板的，身体是自己的。你不卷、不争、不内耗，准点下班雷打不动。神奇的是，你的绩效居然还不错——因为你把力气都用在了刀刃上。同事们一边笑你躺平，一边偷偷羡慕你的头发和睡眠。",
+    golden:"「不是我不努力，是我努力的方向叫生活。」"},
+ C:{name:"卷王本王型",emoji:"🔥",slogan:"凌晨三点的办公室，我最熟悉",
+    dims:[["执行力",98],["自律指数",95],["咖啡依赖",90],["休息羞耻感",85]],
+    desc:"你是团队里的效率机器，SOP、清单、复盘一样不落。别人还在纠结要不要做，你已经交付了三版。你的问题不是能力，是停不下来——休息五分钟都觉得有罪。提醒一句：卷可以，但别把身体卷成别人的KPI。",
+    golden:"「我不是在加班，我是在为自己攒筹码。」"},
+ D:{name:"职场扫地僧型",emoji:"🧘",slogan:"看似与世无争，实则深不可测",
+    dims:[["洞察力",94],["沉稳指数",96],["人脉储备",89],["存在感",25]],
+    desc:"你平时不显山不露水，开会坐在角落，但公司里的大事小情你门儿清。关键时刻你一句话就能点破局势，同事有事都爱来问你。你不是没野心，你是懒得跟低水平的人竞争。真到了摊牌那天，大家才发现你才是隐藏大佬。",
+    golden:"「高手过招，不在声大，在看得远。」"},
+ E:{name:"摸鱼艺术家型",emoji:"🐟",slogan:"上班如上坟，摸鱼如过年",
+    dims:[["摸鱼技巧",97],["快乐指数",92],["演技水平",88],["被抓概率",15]],
+    desc:"你把摸鱼做成了艺术：带薪拉屎、假装开会、工位养生，一套组合拳行云流水。神奇的是你的活儿居然也能按时交——因为你深谙「重要的事用20%时间搞定」的真理。你是办公室的气氛组组长，没有你，工位区死气沉沉。",
+    golden:"「摸鱼不是偷懒，是给灵魂放个假。」"},
+ F:{name:"甩锅绝缘体型",emoji:"🛡️",slogan:"经我手的活，滴水不漏；想甩我的锅，门都没有",
+    dims:[["防锅能力",96],["细心指数",94],["证据意识",95],["信任度",40]],
+    desc:"你经历过被甩锅的痛，从此养成了留痕、确认、抄送三件套。谁想把锅扣你头上，先过你的聊天记录和邮件时间线这一关。你不是难相处，你是被职场教育出来的清醒。跟你合作的人都说：靠谱，就是有点费截图。",
+    golden:"「我不惹事，但事也别想惹我。」"}
+};
+let idx=0,score={A:0,B:0,C:0,D:0,E:0,F:0};
+function startTest(){document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+  const q=QUESTIONS[idx];
+  document.getElementById('bar').style.width=(idx/QUESTIONS.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+QUESTIONS.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.o.forEach(function(item){
+    const b=document.createElement('button');b.className='opt';b.textContent=item[0];
+    b.onclick=function(){score[item[1]]++;idx++;idx<QUESTIONS.length?render():showResult();};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function showResult(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  const top=Object.keys(score).sort(function(a,b){return score[b]-score[a];})[0];
+  const t=TYPES[top];
+  let bars=t.dims.map(function(d){return '<div class="bar">'+d[0]+' '+d[1]+'<div class="track"><i style="width:'+d[1]+'%"></i></div></div>';}).join('');
+  document.getElementById('card').innerHTML=
+    '<div class="tag">打工人人格图鉴</div><div class="emoji">'+t.emoji+'</div><h2>'+t.name+'</h2>'+
+    '<div class="slogan">'+t.slogan+'</div><div class="bars">'+bars+'</div>'+
+    '<p class="desc">'+t.desc+'</p><div class="golden">'+t.golden+'</div>';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
